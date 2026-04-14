@@ -1,0 +1,1032 @@
+/* ============================================================
+   FlavorFlow Studio — Premium UI Design System
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ---- Tokens ---- */
+:root {
+  --bg:           #09090b;
+  --bg-card:      #131316;
+  --bg-card-hover: #18191c;
+  --border:       rgba(255, 255, 255, 0.08);
+  --border-glow:  rgba(255, 255, 255, 0.15);
+  
+  --blue:         #3b82f6;
+  --blue-light:   #60a5fa;
+  --purple:       #8b5cf6;
+  --purple-light: #a78bfa;
+  --emerald:      #10b981;
+  --amber:        #f59e0b;
+  --rose:         #f43f5e;
+
+  --grad-primary:  linear-gradient(180deg, #3b82f6, #2563eb);
+  
+  --text:         #fafafa;
+  --text-muted:   #a1a1aa;
+  --text-dim:     #71717a;
+  
+  --radius-sm:  6px;
+  --radius: 24px;
+  --radius-lg:  20px;
+  
+  --shadow-sm:    0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:    0 12px 32px rgba(0,0,0,0.6);
+  --bezel:        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --transition:   0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle background grain and gradient */
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.header.scrolled {
+  padding: 10px 48px;
+  background: rgba(9, 9, 11, 0.95);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm), var(--bezel);
+}
+
+.header-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.header-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  position: absolute;
+  right: 48px;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--emerald);
+}
+
+/* 6. Inference Result Badges */
+.result-class-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.result-arrow {
+  color: var(--blue-light);
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.result-class-name {
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.confident-tag {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  padding: 2px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 6px var(--emerald);
+}
+
+/* ============================================================
+   LAYOUT (BENTO GRID)
+   ============================================================ */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 48px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.workspace-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sidebar */
+.feature-sidebar {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  padding-left: 12px;
+}
+
+.sidebar-link {
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-dim);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.sidebar-link:hover:not([aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+.sidebar-link.active {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sidebar-link[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sidebar-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+.sidebar-link.active .sidebar-step { opacity: 1; color: var(--blue-light); }
+
+.sidebar-copy {
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-copy strong { font-size: 0.85rem; }
+.sidebar-copy small { display: none; } /* Simplified text */
+
+.sidebar-dot { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; opacity: 0.2; background: currentcolor; }
+.sidebar-link.active .sidebar-dot { opacity: 1; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+
+/* Main Stage */
+.workspace-stage {
+  position: relative;
+  min-height: 600px;
+}
+
+.section {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  /* Removed CSS transition to fix Anime.js conflict */
+  visibility: hidden; display: none;
+}
+
+.section.panel-active {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible; display: block;
+}
+
+/* BENTO CARDS */
+.card, .section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm), var(--bezel);
+  padding: 48px; /* Added massive breathing room */
+}
+
+.section-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.section-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+.section-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+/* GRID SYSTEMS */
+.bento-grid {
+  display: grid;
+  gap: 36px; /* Expanded grid spacing */
+}
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+
+/* Slider Inputs */
+.param-row { margin-bottom: 20px; }
+.param-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+.param-value-display { font-family: 'JetBrains Mono', monospace; color: var(--text); }
+
+input[type="range"] {
+  width: 100%; -webkit-appearance: none; height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,0.1); outline: none; transition: var(--transition-fast);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--text); cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  border: 1px solid rgba(0,0,0,0.2); transition: transform 0.1s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 24px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition-fast); border: none; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.btn-primary {
+  background: var(--grad-primary); color: white;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 8px rgba(59,130,246,0.3);
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 12px rgba(59,130,246,0.4); filter: brightness(1.1); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); filter: brightness(0.95); }
+
+.btn-secondary {
+  background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); }
+.btn-secondary.active { background: rgba(255,255,255,0.1); color: var(--blue-light); border-color: rgba(255,255,255,0.15); }
+
+/* Progress elements */
+.progress-card {
+  padding: 24px; background: rgba(255,255,255,0.01); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--bezel); display: none; flex-direction: column; gap: 16px;
+}
+.progress-card.visible { display: flex; animation: fadeIn 0.4s ease forwards; }
+
+.progress-bar-wrap { height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--blue); transition: width 0.3s ease; }
+
+.progress-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Badges & Pills */
+.flavor-badge {
+  padding: 4px 10px; border-radius: 4px; font-size: 0.65rem; font-family: 'JetBrains Mono', monospace; font-weight: 500;
+  display: inline-block;
+}
+.sklearn-badge { background: rgba(59,130,246,0.1); color: var(--blue-light); border: 1px solid rgba(59,130,246,0.2); }
+.pytorch-badge { background: rgba(244,63,94,0.1); color: #fb7185; border: 1px solid rgba(244,63,94,0.2); }
+
+/* Run Cards */
+.run-card {
+  padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: var(--transition);
+}
+.run-card:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.15); }
+
+.run-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.run-metric-item { display: flex; flex-direction: column; gap: 4px; }
+.run-metric-label { font-size: 0.7rem; color: var(--text-muted); }
+.run-metric-value { font-size: 1.1rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+
+/* Status banners */
+.connection-banner {
+  position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.8rem; box-shadow: var(--shadow-lg); z-index: 1000;
+}
+.connection-banner.hidden { display: none; }
+
+.toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  padding: 12px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 0.8rem; color: var(--text); display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-md);
+}
+
+/* Utility */
+.hidden { display: none !important; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+
+/* Chart Container */
+.chart-wrap { width: 100%; position: relative; }
+.loss-chart-wrap { width: 100%; height: 180px; position: relative; }
+
+/* ============================================================
+   MISSING COMPONENTS APPENDED FOR BENTO GRID
+   ============================================================ */
+
+/* Metrics Grid */
+.run-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.metric-comparison-grid, .compare-charts-grid, .cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; /* Expanded grid spacing */ margin-top: 16px; }
+
+/* Inference UI */
+.inference-layout { display: grid; grid-template-columns: 1fr 300px; gap: 32px; }
+.sliders-container { display: flex; flex-direction: column; gap: 16px; }
+.params-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; /* Expanded grid spacing */ padding: 24px; background: rgba(255,255,255,0.015); border-radius: var(--radius); border: 1px solid var(--border); }
+.sample-toolbar, .preset-toolbar { display: flex; gap: 12px; margin-bottom: 24px; align-items: center; }
+.sample-chip-row, .preset-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.sample-chip, .preset-btn { 
+  padding: 6px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); 
+  border-radius: var(--radius-sm); font-size: 0.75rem; color: var(--text-muted); cursor: pointer; transition: var(--transition-fast);
+}
+.sample-chip:hover, .preset-btn:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+.sample-chip.active, .preset-btn.active { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.3); color: var(--blue-light); }
+.sample-label, .preset-label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); }
+
+/* Results Panel */
+.results-panel { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+.results-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.5; gap: 12px; font-size: 0.85rem; }
+.placeholder-icon { font-size: 24px; }
+.prediction-analysis { display: none; flex-direction: column; gap: 36px; /* Expanded grid spacing */ }
+.prediction-analysis.visible { display: flex; }
+.model-predictions { display: flex; flex-direction: column; gap: 16px; }
+.flavors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Sub-Cards (Artifacts, CM, YAML) */
+.cm-card, .artifact-card, .pytorch-card, .sklearn-card, .run-history-card {
+  background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px;
+}
+.artifact-controls { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.yaml-viewer { background: #000; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
+.yaml-viewer-header { background: rgba(255,255,255,0.05); padding: 8px 16px; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.yaml-content { padding: 16px; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #a1a1aa; white-space: pre-wrap; overflow-x: auto; max-height: 300px; }
+.yaml-content .key { color: #8b5cf6; } .yaml-content .string { color: #10b981; } .yaml-content .number { color: #3b82f6; }
+
+/* Prediction Outputs */
+.flavor-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.85rem; font-weight: 500; }
+.pred-value { font-size: 2rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.conf-bar { height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.conf-fill { height: 100%; background: var(--blue); transition: width 0.5s ease; }
+
+/* Sidebar extra tweaks */
+.checkpoint-strip { border-left: 1px solid rgba(255,255,255,0.1); margin-left: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.checkpoint-item { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.5; }
+.checkpoint-item.completed { opacity: 1; color: var(--text); }
+.checkpoint-item::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); position: relative; left: -25px; }
+.checkpoint-item.completed::before { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+
+.status-bar { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.1); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* Rich Mesh Background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+  animation: bg-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes bg-drift {
+  0% { transform: translate(0%, 0%) rotate(0deg); }
+  100% { transform: translate(-10%, -10%) rotate(5deg); }
+}
+
+/* Card rich hover states */
+.card:hover, .section:hover, .run-card:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 20px rgba(59, 130, 246, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Dynamic Responsiveness */
+@media (max-width: 1024px) {
+  .workspace-shell {
+    grid-template-columns: 1fr;
+    gap: 36px; /* Expanded grid spacing */
+  }
+  
+  .feature-sidebar {
+    position: relative;
+    top: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.02);
+    padding: 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .sidebar-header { width: 100%; margin-bottom: 8px; }
+  
+  .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  
+  .sidebar-link {
+    width: auto;
+    white-space: nowrap;
+    padding: 8px 16px;
+  }
+  
+  .sidebar-copy small { display: none; }
+  .workspace-stage { min-height: 800px; }
+}
+
+@media (max-width: 768px) {
+  .header { padding: 12px 20px; }
+  .header-title { font-size: 0.85rem; }
+  .header-subtitle { display: none; }
+  .status-indicator { font-size: 0.6rem; padding: 4px 8px; }
+  .container { padding: 20px 24px 60px; }
+
+  .bento-grid, .grid-2, .grid-3, .params-grid, .inference-layout, .metric-comparison-grid, .compare-charts-grid, .cm-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-actions { right: 20px; }
+}
+\n
+/* Aesthetic Typography Enhancements */
+
+/* Gradient Headers */
+.header-title, .section-title, .sidebar-title {
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Glowing primary values */
+.run-metric-value, .value-display, .pred-value {
+  text-shadow: 0 0 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Distinctive Subtitles */
+.header-subtitle, .section-desc {
+  color: #a1a1aa;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* Richer Sidebar Links */
+.sidebar-link {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.sidebar-link.active .sidebar-copy strong {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Elevated Button Text */
+.btn-primary {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+/* Enhancing Card Headers */
+.param-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+/* Elegant Labeling */
+.sidebar-kicker, .preset-label {
+  color: #a78bfa;
+  letter-spacing: 0.08em;
+}
+
+/* Bolder connection banner */
+.status-indicator {
+  box-shadow: 0 0 12px rgba(16,185,129,0.2);
+  border: 1px solid rgba(16,185,129,0.4);
+}
+
+
+/* Un-clutter enhancements and Heatmap Ratio Fixes */
+
+/* Maximize internal padding for an elegant Apple-like feel */
+.params-grid {
+  padding: 40px !important;
+  gap: 40px !important;
+}
+
+/* Fix Confusion Matrix Images */
+#cm-sklearn, #cm-pytorch, .cm-card img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+  mix-blend-mode: screen; /* Optional: might make dark plots blend smoothly */
+}
+
+/* Soften up the backgrounds a bit more so it's not a pure flat void */
+.card, .section, .run-card, .params-grid {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+}
+
+.section-header { 
+  margin-bottom: 40px; 
+  padding-bottom: 32px; 
+}
+
+
+/* Auto-boxing textual groups to prevent clustering */
+.param-insights {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+}
+
+.preset-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 24px;
+}
+
+.param-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.param-label {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.sidebar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-step {
+  display: block;
+}
+
+/* Hard reset sections to block */
+.section {
+    display: none;
+}
+.section.panel-active {
+    display: block;
+}
+
+
+/* ============================================================ */
+/* LATEST USER ADJUSTMENTS - TEXT FLAIR, DROPDOWNS, BOXED METRICS */
+
+/* 1. Dramatic Flair to Texts */
+.section-title, .header-title {
+  background: linear-gradient(135deg, #ffffff 0%, #d8b4fe 40%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(147, 197, 253, 0.2);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+.sidebar-title {
+  background: linear-gradient(135deg, #a78bfa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.2rem;
+}
+.param-card-title {
+  background: linear-gradient(90deg, #fff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* 2. Revamped Dropdown Lists (Select Tags) */
+select, .artifact-file-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.04) url("data:image/svg+xml;utf8,<svg fill='%23a1a1aa' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 12px center;
+  background-size: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 12px 40px 12px 16px;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+
+select:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+select option {
+  background: var(--bg-card); /* Options picker dropdown gets a dark background */
+  color: var(--text);
+  padding: 10px;
+}
+
+/* 3. Accuracy and run metrics boxed and styled */
+.run-metrics {
+  gap: 12px !important;
+}
+
+.run-metric-item, .mini-metric {
+  display: flex !important;
+  flex-direction: column;
+  padding: 16px !important;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.run-metric-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 12px rgba(59, 130, 246, 0.1);
+}
+
+.run-metric-label {
+  text-transform: uppercase;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.08em;
+  color: var(--blue-light) !important;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.run-metric-value {
+  font-size: 1.4rem !important;
+  color: #fff !important;
+  text-shadow: none !important; /* Re-adjusted since boxed version provides contrast */
+}
+
+/* Prediction Output styling bump */
+.pred-value {
+  padding: 12px 20px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* ============================================================ */
+/* PREMIUM DESIGN ENHANCEMENTS - BOXING, FLOW & TYPOGRAPHY      */
+/* ============================================================ */
+
+/* 1. Global Typography Polish */
+body {
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Feature Sliders - Fixing Clustering & Adding Boxed Layout */
+.feature-slider-row {
+  display: grid !important;
+  grid-template-columns: 180px 1fr 100px; /* Label | Slider | Value-Box */
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+
+.feature-slider-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.feature-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boxed-value {
+  padding: 6px 12px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  min-width: 80px;
+}
+
+/* 3. Metrics & Run Summary Badges */
+.summary-strip {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.metric-badge {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  min-width: 150px;
+  backdrop-filter: blur(10px);
+}
+
+.metric-badge-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-light);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.metric-badge-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+/* 4. Confidence Analysis Rows (Boxed) */
+.analysis-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 100px;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.analysis-row:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* 5. Inference Result Badges */
+.result-class-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.result-class-name {
+  font-weight: 800;
+  color: #fff;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.confident-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  font-weight: 800;
+}
+
+/* 6. Mini Metric Chips for Logs */
+.mini-metric-chip {
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 7. Inference Result Blocks - Premium Material */
+.result-model-block {
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(16px);
+  margin-bottom: 24px;
+}
+
+.result-model-block.winner {
+  border-color: rgba(16, 185, 129, 0.2);
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.05), transparent), rgba(255, 255, 255, 0.02);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), 0 0 20px rgba(16, 185, 129, 0.05);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.result-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sklearn-label { color: #4f8ef7; border: 1px solid rgba(79, 142, 247, 0.3); }
+.pytorch-label { color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+
+/* 8. Modern Bar Charts in Inference */
+.conf-row {
+  margin-bottom: 16px;
+}
+
+.conf-class-name {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.conf-bar-wrap {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.conf-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.conf-pct {
+  display: block;
+  text-align: right;
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+  margin-top: 4px;
+  opacity: 0.8;
+}

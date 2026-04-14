@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="color-scheme" content="dark" />
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='7' height='7' rx='1.5' fill='%233b82f6'/><rect x='14' y='3' width='7' height='7' rx='1.5' fill='%2360a5fa'/><rect x='3' y='14' width='7' height='7' rx='1.5' fill='%23a78bfa'/><rect x='14' y='14' width='7' height='7' rx='1.5' fill='%233b82f6' fill-opacity='0.4'/></svg>" />
+  <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='3' y='3' width='7' height='7' rx='1.5' fill='%233b82f6'/><rect x='14' y='3' width='7' height='7' rx='1.5' fill='%2360a5fa'/><rect x='3' y='14' width='7' height='7' rx='1.5' fill='%23a78bfa'/><rect x='14' y='14' width='7' height='7' rx='1.5' fill='%233b82f6' fill-opacity='0.4'/></svg>" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  
+  <title>Multi-Flavor Model Logging — MLflow Dashboard</title>
+  <meta name="description" content="Interactive MLflow dashboard — train sklearn and PyTorch models, compare their performance, log them under different model flavors, and run live inference."/>
+  <meta name="keywords" content="MLflow, machine learning, model logging, sklearn, PyTorch, model comparison, inference" />
+  <meta name="author" content="MLOps Project" />
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Multi-Flavor Model Logging System" />
+  <meta property="og:description" content="Train and compare multiple ML models with MLflow" />
+  
+  <link rel="stylesheet" href="/static/style.css?v=20260413b" />
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<!-- ========================================================
+     HEADER
+     ======================================================== -->
+<header class="header" role="banner">
+  <div class="header-brand">
+    <div class="header-logo" aria-label="Titanium Analytics" role="img">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" fill="#3b82f6" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" fill="#60a5fa" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#a78bfa" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#3b82f6" fill-opacity="0.4" />
+      </svg>
+    </div>
+    <div>
+      <h1 class="header-title">FlavorFlow Studio</h1>
+      <p class="header-subtitle">Model Logging & Live Inference</p>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <span class="status-indicator">
+      <span class="status-dot"></span> System Connected
+    </span>
+  </div>
+</header>
+
+
+
+<div class="connection-banner hidden" id="connection-banner" role="status" aria-live="polite">
+  <span id="connection-banner-text">Connecting to training stream…</span>
+</div>
+
+<!-- ========================================================
+     MAIN
+     ======================================================== -->
+<main class="container">
+
+  <div class="workspace-shell">
+    <aside class="feature-sidebar" aria-label="Feature navigation">
+      <div class="sidebar-header">
+        <p class="sidebar-kicker">Workspace</p>
+        <h2 class="sidebar-title">Navigate Features</h2>
+      </div>
+
+      <nav class="sidebar-nav" id="feature-sidebar-nav" aria-label="Feature sections">
+        <button type="button" class="sidebar-link active" data-target="section-1">
+          <span class="sidebar-step">01</span>
+          <span class="sidebar-copy"><strong>Studio Setup</strong><small>Tune both models and launch a run</small></span>
+          <span class="sidebar-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-2">
+          <span class="sidebar-step">02</span>
+          <span class="sidebar-copy"><strong>Run Ledger</strong><small>Review tracked runs and identifiers</small></span>
+          <span class="sidebar-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-3">
+          <span class="sidebar-step">03</span>
+          <span class="sidebar-copy"><strong>Head-to-Head</strong><small>Metrics, trends, confusion matrix</small></span>
+          <span class="sidebar-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-4">
+          <span class="sidebar-step">04</span>
+          <span class="sidebar-copy"><strong>Prediction Bench</strong><small>Probe models with feature sweeps</small></span>
+          <span class="sidebar-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="sidebar-link" data-target="section-5">
+          <span class="sidebar-step">05</span>
+          <span class="sidebar-copy"><strong>Artifact Library</strong><small>Flavors, YAML, run comparison</small></span>
+          <span class="sidebar-dot" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="workspace-stage" id="workspace-stage">
+
+  <!-- ======================================================
+       STEP 1 — CONFIGURE & TRAIN
+       ====================================================== -->
+  <section class="section" id="section-1" aria-labelledby="section-1-title">
+    <header class="section-header">
+      <span class="section-number" aria-hidden="true">1</span>
+      <div>
+        <h2 class="section-title" id="section-1-title">Configure &amp; Train</h2>
+        <p class="section-desc">
+          Set hyperparameters for both models, then click Train. Progress streams live via Server-Sent Events (SSE).
+        </p>
+      </div>
+    </header>
+
+    <aside class="preset-toolbar" aria-label="Training presets">
+      <div class="preset-group">
+        <span class="preset-label">Quick Presets</span>
+        <div class="preset-buttons" id="preset-buttons">
+          <button type="button" class="btn-secondary preset-btn" data-preset="fast">Fast Demo</button>
+          <button type="button" class="btn-secondary preset-btn" data-preset="balanced">Balanced</button>
+          <button type="button" class="btn-secondary preset-btn" data-preset="accurate">Better Accuracy</button>
+        </div>
+      </div>
+      <div class="param-insights">
+        <span id="training-estimate" class="estimate-pill">Estimated train time: ~12s</span>
+        <span id="param-hint-text" class="hint-pill">Tip: Keep epochs modest for quick iteration.</span>
+      </div>
+    </aside>
+
+    <!-- Param cards -->
+    <form class="params-grid" id="training-form" aria-label="Model configuration">
+
+      <!-- sklearn -->
+      <fieldset class="model-param-card sklearn-card">
+        <legend class="param-card-header">
+          <div class="flavor-icon sklearn-icon" aria-label="sklearn" role="img">SK</div>
+          <div>
+            <div class="param-card-title">Random Forest</div>
+            <div class="param-card-subtitle">mlflow.sklearn flavor</div>
+          </div>
+        </legend>
+
+        <div class="param-row">
+          <label for="sl-n-estimators" class="param-label">
+            <span>n_estimators</span>
+            <span class="param-value-display" id="dv-n-estimators" aria-live="polite">100</span>
+          </label>
+          <input type="range" id="sl-n-estimators" min="10" max="300" step="10" value="100" aria-describedby="n-est-desc" />
+          <small id="n-est-desc" style="display:none">Number of trees in the forest</small>
+        </div>
+
+        <div class="param-row">
+          <label for="sl-max-depth" class="param-label">
+            <span>max_depth</span>
+            <span class="param-value-display" id="dv-max-depth" aria-live="polite">0</span>
+            <em style="font-size:0.68rem;color:var(--text-dim)">(0 = unlimited)</em>
+          </label>
+          <input type="range" id="sl-max-depth" min="0" max="20" step="1" value="0" aria-describedby="max-d-desc" />
+          <small id="max-d-desc" style="display:none">Maximum tree depth (0 for unlimited)</small>
+        </div>
+      </fieldset>
+
+      <!-- pytorch -->
+      <fieldset class="model-param-card pytorch-card">
+        <legend class="param-card-header">
+          <div class="flavor-icon pytorch-icon" aria-label="PyTorch" role="img">PT</div>
+          <div>
+            <div class="param-card-title">MLP Classifier</div>
+            <div class="param-card-subtitle">mlflow.pytorch flavor</div>
+          </div>
+        </legend>
+
+        <div class="param-row">
+          <label for="sl-epochs" class="param-label">
+            <span>epochs</span>
+            <span class="param-value-display" id="dv-epochs" aria-live="polite">50</span>
+          </label>
+          <input type="range" id="sl-epochs" min="10" max="200" step="10" value="50" />
+        </div>
+
+        <div class="param-row">
+          <label for="sl-lr" class="param-label">
+            <span>learning rate</span>
+            <span class="param-value-display" id="dv-lr" aria-live="polite">0.001</span>
+          </label>
+          <input type="range" id="sl-lr" min="0.0001" max="0.01" step="0.0001" value="0.001" />
+        </div>
+
+        <div class="param-row">
+          <label for="sl-hidden1" class="param-label">
+            <span>hidden layer 1</span>
+            <span class="param-value-display" id="dv-hidden1" aria-live="polite">64</span>
+          </label>
+          <input type="range" id="sl-hidden1" min="16" max="256" step="16" value="64" />
+        </div>
+
+        <div class="param-row">
+          <label for="sl-hidden2" class="param-label">
+            <span>hidden layer 2</span>
+            <span class="param-value-display" id="dv-hidden2" aria-live="polite">32</span>
+          </label>
+          <input type="range" id="sl-hidden2" min="8" max="128" step="8" value="32" />
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="checkpoint-strip" id="checkpoint-strip" role="list" aria-label="Training checkpoints">
+      <span class="checkpoint-item" id="cp-data" role="listitem">1. Data loaded</span>
+      <span class="checkpoint-item" id="cp-sklearn" role="listitem">2. sklearn logged</span>
+      <span class="checkpoint-item" id="cp-pytorch" role="listitem">3. pytorch logged</span>
+      <span class="checkpoint-item" id="cp-complete" role="listitem">4. Complete</span>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="train-actions" role="group" aria-label="Training actions">
+      <button class="btn-primary" id="train-btn" aria-busy="false">Train Models</button>
+      <button class="btn-secondary hidden" id="reset-btn" aria-hidden="true">Reset Session</button>
+    </div>
+
+    <!-- Status bar -->
+    <div class="status-bar" id="status-bar" role="status" aria-live="polite" aria-atomic="true">
+      <div class="spinner hidden" id="status-spinner" aria-hidden="true"></div>
+      <span id="status-msg">Studio Initializing…</span>
+    </div>
+
+    <!-- Live progress -->
+    <div class="progress-grid" role="region" aria-label="Training progress">
+
+      <!-- sklearn progress -->
+      <article class="progress-card" id="sklearn-progress-card" aria-label="scikit-learn Random Forest training progress">
+        <h3 class="progress-card-title">
+          <span>sklearn · Random Forest</span>
+        </h3>
+        <div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="sklearn-progress-fill" style="width:0%" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="sklearn training progress"></div>
+          </div>
+          <div class="progress-label">
+            <span id="sklearn-progress-label">Training…</span>
+            <span id="sklearn-progress-pct" aria-live="polite">0%</span>
+          </div>
+        </div>
+        <div class="progress-metrics" id="sklearn-mini-metrics"></div>
+      </article>
+
+      <!-- pytorch progress -->
+      <article class="progress-card" id="pytorch-progress-card" aria-label="PyTorch MLP training progress">
+        <h3 class="progress-card-title">
+          <span>pytorch · MLP</span>
+          <span class="mini-metric" id="pytorch-loss-val" style="margin-left:auto" aria-live="polite">—</span>
+        </h3>
+        <div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="pytorch-progress-fill" style="width:0%;background:linear-gradient(90deg,#ff6b7a,#b578ff)" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="pytorch training progress"></div>
+          </div>
+          <div class="progress-label">
+            <span id="pytorch-progress-label">Waiting…</span>
+            <span id="pytorch-progress-pct" aria-live="polite">0%</span>
+          </div>
+        </div>
+        <div class="loss-chart-wrap">
+          <canvas id="loss-chart-live" aria-label="PyTorch training loss curve"></canvas>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       STEP 2 — LOGGED TO MLFLOW
+       ====================================================== -->
+  <section class="section locked" id="section-2" aria-labelledby="section-2-title">
+    <header class="section-header">
+      <span class="section-number" aria-hidden="true">2</span>
+      <div>
+        <h2 class="section-title" id="section-2-title">Logged to MLflow</h2>
+        <p class="section-desc">
+          Each model is stored in a separate run under the <code style="color:var(--blue);font-size:0.8rem">multi_flavor_experiment</code> experiment.
+        </p>
+      </div>
+    </header>
+
+    <div class="run-cards-grid card-grid grid-2" id="run-cards-grid" role="region" aria-label="MLflow run results"></div>
+
+    <aside class="mt-16" style="font-size:0.78rem;color:var(--text-muted)">
+      <strong>Tip:</strong> Run <code style="color:var(--blue)">mlflow ui</code> in your terminal to explore runs in the official MLflow interface.
+    </aside>
+  </section>
+
+  <!-- ======================================================
+       STEP 3 — COMPARE PERFORMANCE
+       ====================================================== -->
+  <section class="section locked" id="section-3" aria-labelledby="section-3-title">
+    <header class="section-header">
+      <span class="section-number" aria-hidden="true">3</span>
+      <div>
+        <h2 class="section-title" id="section-3-title">Compare Performance</h2>
+        <p class="section-desc">
+          Side-by-side metrics, interactive charts, and confusion matrices for both flavors.
+        </p>
+      </div>
+    </header>
+
+    <aside class="run-summary-strip hidden" id="run-summary-strip" role="status" aria-live="polite">
+      <span class="summary-pill" id="summary-best-model">Best model: —</span>
+      <span class="summary-pill" id="summary-acc-gap">Accuracy gap: —</span>
+      <span class="summary-pill" id="summary-speed">Speed winner: —</span>
+      <span class="summary-pill" id="summary-loss">Loss winner: —</span>
+    </aside>
+
+    <!-- Metric compare cards -->
+    <div class="metric-comparison-grid card-grid grid-4" id="metric-compare-grid" role="region" aria-label="Model metrics comparison"></div>
+
+    <!-- Charts -->
+    <section class="compare-charts-grid" aria-label="Performance analysis charts">
+      <article class="chart-card">
+        <h3 class="chart-title">
+          Metric Comparison
+          <button class="btn-secondary" id="toggle-chart-btn" style="margin-left:auto;padding:6px 14px;font-size:0.74rem" aria-controls="bar-chart-wrap radar-chart-wrap">
+            Radar Chart
+          </button>
+        </h3>
+        <div class="chart-wrap" id="bar-chart-wrap" role="img" aria-label="Bar chart comparing model metrics">
+          <canvas id="bar-chart" aria-hidden="true"></canvas>
+        </div>
+        <div class="chart-wrap hidden" id="radar-chart-wrap" role="img" aria-label="Radar chart comparing model metrics">
+          <canvas id="radar-chart" aria-hidden="true"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <h3 class="chart-title">PyTorch Loss Curve</h3>
+        <div class="loss-chart-wrap" style="height:230px" role="img" aria-label="PyTorch training loss curve">
+          <canvas id="loss-chart-final" aria-hidden="true"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Confusion matrices -->
+    <section class="cm-grid mt-24" aria-label="Confusion matrices">
+      <article class="cm-card">
+        <h3 class="chart-title">sklearn · Random Forest</h3>
+        <img id="cm-sklearn" src="" alt="sklearn Random Forest confusion matrix" class="hidden" />
+      </article>
+      <article class="cm-card">
+        <h3 class="chart-title">pytorch · MLP</h3>
+        <img id="cm-pytorch" src="" alt="PyTorch MLP confusion matrix" class="hidden" />
+      </article>
+    </section>
+  </section>
+
+  <!-- ======================================================
+       STEP 4 — LIVE INFERENCE
+       ====================================================== -->
+  <section class="section locked" id="section-4" aria-labelledby="section-4-title">
+    <header class="section-header">
+      <span class="section-number" aria-hidden="true">4</span>
+      <div>
+        <h2 class="section-title" id="section-4-title">Live Inference</h2>
+        <p class="section-desc">
+          Adjust the 13 wine feature sliders and run both models simultaneously. The winner is highlighted.
+        </p>
+      </div>
+    </header>
+
+    <div class="inference-layout">
+
+      <!-- Sliders -->
+      <section class="slider-section" aria-labelledby="feature-input-title">
+        <h3 class="slider-title" id="feature-input-title">Wine Feature Input</h3>
+
+        <div class="sample-toolbar" aria-label="Inference sample presets">
+          <span class="sample-label">Sample presets</span>
+          <div id="sample-presets" class="sample-chip-row">
+            <span class="sample-chip muted">Available after data is loaded</span>
+          </div>
+        </div>
+
+        <div id="feature-sliders" role="group" aria-label="Wine feature controls">
+          <div style="color:var(--text-dim);font-size:0.82rem;padding:20px 0;">
+            Feature sliders will appear after training.
+          </div>
+        </div>
+        <div class="predict-btn-wrap mt-16">
+          <button class="btn-primary" id="predict-btn">Run Predictions</button>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="results-actions">
+          <h3 class="slider-title" id="results-title">Prediction Results</h3>
+          <button class="btn-secondary" id="export-inference-btn" type="button">⬇ Export JSON</button>
+        </div>
+        <div id="inference-results" role="status" aria-live="polite">
+          <div class="results-placeholder">
+            <div class="placeholder-icon" aria-hidden="true">MODEL</div>
+            Run both models to see predictions here.
+          </div>
+        </div>
+        <div class="prediction-analysis" id="prediction-analysis"></div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ======================================================
+       STEP 5 — MLFLOW FLAVOR EXPLORER
+       ====================================================== -->
+  <section class="section locked" id="section-5" aria-labelledby="section-5-title">
+    <header class="section-header">
+      <span class="section-number" aria-hidden="true">5</span>
+      <div>
+        <h2 class="section-title" id="section-5-title">MLflow Flavor Explorer</h2>
+        <p class="section-desc">
+          All built-in MLflow model flavors. Click the highlighted ones to inspect the raw <code style="color:var(--blue);font-size:0.8rem">MLmodel</code> YAML.
+        </p>
+      </div>
+    </header>
+
+    <div class="flavors-grid" id="flavors-grid" role="region" aria-label="Available MLflow model flavors"></div>
+
+    <section class="card run-history-card" aria-label="Recent MLflow runs">
+      <h3 class="chart-title">Recent Runs & Comparison</h3>
+      <div class="run-compare-controls">
+        <select id="run-a-select" aria-label="Select first run"></select>
+        <select id="run-b-select" aria-label="Select second run"></select>
+        <button class="btn-secondary" id="compare-runs-btn" type="button">Compare</button>
+      </div>
+      <div id="run-compare-output" class="run-compare-output"></div>
+      <div id="recent-runs-list" class="recent-runs-list"></div>
+    </section>
+
+    <section class="card artifact-card mt-24" aria-label="Model artifact preview">
+      <h3 class="chart-title">Artifact Preview</h3>
+      <div class="artifact-controls">
+        <div class="artifact-flavor-switch">
+          <button class="btn-secondary" id="artifact-sklearn-btn" type="button">sklearn</button>
+          <button class="btn-secondary" id="artifact-pytorch-btn" type="button">pytorch</button>
+        </div>
+        <select id="artifact-file-select" aria-label="Select artifact file">
+          <option value="MLmodel">MLmodel</option>
+          <option value="requirements.txt">requirements.txt</option>
+          <option value="conda.yaml">conda.yaml</option>
+          <option value="python_env.yaml">python_env.yaml</option>
+        </select>
+      </div>
+      <pre class="yaml-content artifact-content" id="artifact-preview-content">Select a flavor to preview artifacts.</pre>
+    </section>
+
+    <!-- YAML Viewer -->
+    <aside class="yaml-viewer hidden" id="yaml-viewer" role="dialog" aria-modal="true" aria-labelledby="yaml-flavor-title">
+      <div class="yaml-viewer-header">
+        <span id="yaml-flavor-title">MLmodel YAML</span>
+        <button class="close-btn" id="close-yaml-btn" aria-label="Close YAML viewer">✕</button>
+      </div>
+      <pre class="yaml-content" id="yaml-display" aria-label="YAML configuration content">Loading…</pre>
+    </aside>
+
+    <!-- Hidden pre-fetched YAML elements -->
+    <pre id="yaml-sklearn" style="display:none" aria-hidden="true"></pre>
+    <pre id="yaml-pytorch" style="display:none" aria-hidden="true"></pre>
+
+    <!-- Flavor reference table -->
+    <section class="card mt-24" style="overflow-x:auto">
+      <h3 class="chart-title" style="margin-bottom:18px">Flavor Reference — Key API Methods</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:0.8rem" aria-label="MLflow flavor reference guide">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border)">
+            <th style="text-align:left;padding:10px 14px;color:var(--text-muted);font-weight:600">Flavor</th>
+            <th style="text-align:left;padding:10px 14px;color:var(--text-muted);font-weight:600">log_model()</th>
+            <th style="text-align:left;padding:10px 14px;color:var(--text-muted);font-weight:600">load_model()</th>
+            <th style="text-align:left;padding:10px 14px;color:var(--text-muted);font-weight:600">Save Format</th>
+          </tr>
+        </thead>
+        <tbody id="flavor-table-body">
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+            <td style="padding:10px 14px;color:var(--blue);font-family:'JetBrains Mono',monospace"><strong>sklearn ✓</strong></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.sklearn.log_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.sklearn.load_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text-muted)">pickle + conda env</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+            <td style="padding:10px 14px;color:#ff6b7a;font-family:'JetBrains Mono',monospace"><strong>pytorch ✓</strong></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.pytorch.log_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.pytorch.load_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text-muted)">torch.save() state dict</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+            <td style="padding:10px 14px;color:var(--text-muted);font-family:'JetBrains Mono',monospace">tensorflow</td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.tensorflow.log_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.tensorflow.load_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text-muted)">SavedModel / H5</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+            <td style="padding:10px 14px;color:var(--text-muted);font-family:'JetBrains Mono',monospace">xgboost</td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.xgboost.log_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.xgboost.load_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text-muted)">XGBoost JSON</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+            <td style="padding:10px 14px;color:var(--text-muted);font-family:'JetBrains Mono',monospace">onnx</td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.onnx.log_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.onnx.load_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text-muted)">.onnx binary</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px;color:var(--green);font-family:'JetBrains Mono',monospace"><strong>pyfunc</strong></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.pyfunc.log_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text)"><code>mlflow.pyfunc.load_model()</code></td>
+            <td style="padding:10px 14px;color:var(--text-muted)">Universal wrapper</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+    </div>
+  </div>
+
+</main><!-- /container -->
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="/static/app.js?v=20260413b"></script>
+</body>
+</html>
